@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack — 2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <main>
+
+    <!-- ── YEAR VIEW ─────────────────────────────────────── -->
+    <div id="year-view">
+      <div class="year-header">
+        <div>
+          <div class="year-sub">Finanzas personales</div>
+          <div class="year-title">2025 <em>— tu año</em></div>
+        </div>
+        <div class="year-header-right">
+          <div class="year-sub">sueldo mensual</div>
+          <div class="salary-val">$5.300.000</div>
+        </div>
+      </div>
+
+      <div class="year-summary">
+        <div class="ys-card">
+          <div class="ys-label">Total presupuestado</div>
+          <div class="ys-val a" id="yt-budget">—</div>
+        </div>
+        <div class="ys-card">
+          <div class="ys-label">Gastado (meses con datos)</div>
+          <div class="ys-val r" id="yt-spent">—</div>
+        </div>
+        <div class="ys-card">
+          <div class="ys-label">Ahorro acumulado</div>
+          <div class="ys-val g" id="yt-saved">—</div>
+        </div>
+      </div>
+
+      <div class="months-grid" id="months-grid"></div>
+    </div>
+
+    <!-- ── MONTH VIEW ────────────────────────────────────── -->
+    <div id="month-view" class="is-hidden">
+
+      <div class="mv-top">
+        <button type="button" class="back-btn" id="btn-back">← 2025</button>
+        <div class="mv-title" id="mv-title">Enero</div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Ingresos</div>
+          <div class="kpi-val g" id="kpi-inc">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Presupuestado</div>
+          <div class="kpi-val a" id="kpi-bud">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Gastado real</div>
+          <div class="kpi-val" id="kpi-spe">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Disponible</div>
+          <div class="kpi-val" id="kpi-rem">—</div>
+        </div>
+      </div>
+
+      <!-- Flow strip -->
+      <div class="flow-strip">
+        <div class="flow-block flow-in">
+          <div class="flow-label">↑ Entra</div>
+          <div class="flow-val" id="fl-in">—</div>
+          <div class="flow-sub" id="fl-in-src">sueldo mensual</div>
+        </div>
+        <div class="flow-div flow-div--mid"></div>
+        <div class="flow-block center">
+          <div class="flow-arrow">→</div>
+          <div class="flow-net-label">neto</div>
+          <div class="flow-net-val" id="fl-net">—</div>
+        </div>
+        <div class="flow-div flow-div--mid"></div>
+        <div class="flow-block flow-out">
+          <div class="flow-label">↓ Sale</div>
+          <div class="flow-val" id="fl-out">—</div>
+          <div class="flow-sub" id="fl-out-cats">—</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-row" id="filter-row">
+        <span class="f-label">Filtrar</span>
+        <button type="button" class="fb on-all" id="fb-all" data-filter="all" data-cls="on-all">Todo</button>
+        <button type="button" class="fb" id="fb-in" data-filter="Entrada" data-cls="on-in">
+          <span class="fi-dot" id="fi-dot-in"></span>↑ Entradas
+        </button>
+        <button type="button" class="fb" id="fb-fi" data-filter="Gasto Fijo" data-cls="on-fi">Gasto Fijo</button>
+        <button type="button" class="fb" id="fb-va" data-filter="Gasto Variable" data-cls="on-va">Variable</button>
+        <button type="button" class="fb" id="fb-ah" data-filter="Ahorro" data-cls="on-ah">Ahorro</button>
+        <button type="button" class="fb" id="fb-en" data-filter="Entretenimiento" data-cls="on-en">Entret.</button>
+      </div>
+
+      <!-- Table -->
+      <div class="tbl-wrap">
+        <div class="tbl-head">
+          <div class="tbl-head-left">
+            <span class="tbl-ttl" id="tbl-ttl">Todos</span>
+            <span class="pill" id="tbl-count">0</span>
+          </div>
+          <button type="button" class="add-btn" id="btn-add">+ Agregar</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-cat">Categoría</th>
+              <th>Descripción</th>
+              <th>Frecuencia</th>
+              <th>Asignado</th>
+              <th>Real</th>
+              <th>Diferencia</th>
+              <th>Estado</th>
+              <th class="col-actions"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+    </div><!-- /month-view -->
+
+  </main>
+
+  <!-- ── MODAL ─────────────────────────────────────────── -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-ttl">
+    <div class="modal">
+      <div class="modal-title" id="modal-ttl">Nuevo item</div>
+
+      <div class="f-group">
+        <label for="m-cat">Tipo</label>
+        <select id="m-cat">
+          <option value="Entrada">Entrada de dinero</option>
+          <option value="Gasto Fijo">Gasto Fijo</option>
+          <option value="Gasto Variable">Gasto Variable</option>
+          <option value="Ahorro">Ahorro</option>
+          <option value="Entretenimiento">Entretenimiento</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <label for="m-desc">Descripción</label>
+        <input type="text" id="m-desc" placeholder="Ej: Arriendo" autocomplete="off">
+      </div>
+
+      <div class="f-group">
+        <label for="m-asig">Monto asignado (COP)</label>
+        <input type="number" id="m-asig" placeholder="0" min="0">
+      </div>
+
+      <div class="f-group">
+        <label for="m-real">Monto real (COP)</label>
+        <input type="number" id="m-real" placeholder="0" min="0">
+      </div>
+
+      <div class="f-group">
+        <label for="m-freq">Frecuencia</label>
+        <select id="m-freq">
+          <option>Mensual</option>
+          <option>Quincenal</option>
+          <option>Anual</option>
+          <option>Único</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <label for="m-status">Estado</label>
+        <select id="m-status">
+          <option value="Sí">Pagado / Ahorrado</option>
+          <option value="No">Pendiente</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-esc" id="btn-cancel">Cancelar</button>
+        <button type="button" class="btn-save" id="btn-save">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>
